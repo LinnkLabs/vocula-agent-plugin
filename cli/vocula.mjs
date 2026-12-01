@@ -126,17 +126,39 @@ async function download(result, dir) {
   say(`${n} file${n === 1 ? "" : "s"} saved under ${dir}`);
   return dir;
 }
+// One poll that never ends the process: a slow answer or a dropped connection while waiting is normal on a
+// long job, and the job keeps running on the server either way.
+async function poll(route, timeout) {
+  try {
+    const res = await fetch(`${BASE}${route}`, { headers: headers(), signal: AbortSignal.timeout(timeout) });
+    const text = await res.text();
+    try { return { json: JSON.parse(text) }; } catch { return { error: `answered ${res.status} without JSON` }; }
+  } catch (e) { return { error: e?.cause?.code ?? e?.name ?? String(e?.message ?? e) }; }
+}
+// Said when a wait has to stop: the job id and the one command that picks it up. Running the same making command
+// again would start, and charge, a second job.
+const resume = (id, why) => ({ schema: "v1", status: "error", reason: "waiting_stopped", job: { id },
+  message: `${why} The job is still running on Vocula: pick it up with \`vocula status ${id} --wait --out <dir>\`. Don't run the same command again; that starts and charges a new job.` });
 async function waitFor(id, { timeoutMs = 30 * 60_000, silent = false } = {}) {
-  const until = Date.now() + timeoutMs; let last = "";
+  const until = Date.now() + timeoutMs; let last = "", misses = 0;
   for (;;) {
-    const { json } = await call("GET", `/v1/jobs/${id}?wait=60`, { timeout: 90_000 });
+    const r = await poll(`/v1/jobs/${id}?wait=60`, 90_000);
+    if (r.error) {
+      misses++;
+      if (Date.now() > until) return resume(id, `Vocula didn't answer while waiting (${r.error}).`);
+      if (!silent) say(`${id} · no answer yet (${r.error}); asking again…`);
+      await new Promise((ok) => setTimeout(ok, Math.min(30_000, 3_000 * misses)));
+      continue;
+    }
+    misses = 0;
+    const json = r.json;
     if (json.status !== "ok") return json;
     const j = json.job;
     const line = `${j.id} · ${j.state}${j.progress ? ` · ${j.progress.done}/${j.progress.total}` : ""}`;
     if (!silent && line !== last) { say(line); last = line; }
     if (["done", "failed"].includes(j.state)) return json;
     if (j.state === "needs_video") return json;
-    if (Date.now() > until) return { ...json, timed_out: true };
+    if (Date.now() > until) return resume(id, "The wait ran out of time.");
   }
 }
 async function sendVideo(id, file) {
@@ -220,9 +242,9 @@ async function main() {
   }
   if (cmd === "status") {
     const id = positional[0];
-    const { json } = flags.wait ? await waitFor(id, { timeoutMs: Math.min(Number(flags.timeout || 1800), 3600) * 1000 }) : await call("GET", `/v1/jobs/${id}`);
+    const json = flags.wait ? await waitFor(id, { timeoutMs: Math.min(Number(flags.timeout || 1800), 3600) * 1000 }) : (await call("GET", `/v1/jobs/${id}`)).json;
     if (json.status === "ok" && json.job?.state === "done" && flags.out) json.saved_to = await download(json.job.result, path.resolve(flags.out));
-    return out(json);
+    return out(json, json.status === "error" ? 1 : 0);
   }
   if (cmd === "open") {
     const { json } = await call("GET", `/v1/jobs/${positional[0]}`);
@@ -245,7 +267,7 @@ async function main() {
     const done = await waitFor(id);
     if (done.status === "ok" && done.job?.state === "done" && flags.out) done.saved_to = await download(done.job.result, path.resolve(flags.out));
     if (done.status === "ok" && done.job?.state === "done") say(`Done: ${done.job.result.gate.delivered}/${done.job.result.gate.requested} lines, ${done.job.result.total_duration_s}s. Change a word or retake a line here: ${done.job.open_url}`);
-    return out(done);
+    return out(done, done.status === "error" ? 1 : 0);
   }
   return out({ schema: "v1", status: "error", reason: "unknown_command", message: `No command "${cmd}".`, accepts: Object.keys(SPEC) }, 1);
 }

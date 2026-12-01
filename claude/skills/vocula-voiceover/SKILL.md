@@ -30,12 +30,16 @@ prints progress on stderr; `--no-wait` returns a job id, `vocula status <id> --w
 `placement.json` and an `audio_meta.json` with `tts_provider:"vocula"`, in the exact shape the
 framework's own audio step writes. Then:
 
-1. Register each file: `npx hyperframes media-use resolve --from vocula/audio/<id>.wav`.
+1. Optional: register each file in HyperFrames' media list:
+   `npx hyperframes media-use resolve --from vocula/audio/<id>.wav --type voice`. The render plays the files
+   where they are, so this step is bookkeeping only.
 2. Place each line on the voice track from `placement.json`:
    `<audio id="vo-<id>" src="vocula/audio/<id>.wav" data-start="<start>" data-duration="<duration_s>" data-volume="1" data-audio-group="voiceover">` — every `<audio>` needs an `id` or it is silent in the render.
-3. Retime the picture to the voice (`sync-durations` or the composition's own timing) rather than
-   trimming the voice; a clip truncated to its frame's `data-duration` loses the end of a sentence.
-4. Let the bed make room: run the carve (`carve.mjs --comp index.html`) so music ducks under the voice.
+3. Retime the picture to the voice rather than trimming the voice: set each scene's start and length
+   from `placement.json` (and a reveal's moment from `words.json`) in the composition yourself; HyperFrames
+   has no command for this. A clip cut to a frame's `data-duration` loses the end of its sentence.
+4. Only when the composition also has a music bed: run HyperFrames' carve (`carve.mjs --comp index.html`)
+   so the bed ducks under the voice. A voiceover job brings no bed.
 5. Captions from `words.json` (`[{id,text,start,end}]`, seconds, relative to each file).
 6. Before calling it done: the composition has one `<audio>` per delivered line, and the render's
    loudness is not −inf. The result's `gate.delivered` must equal `gate.requested`.

@@ -57,7 +57,7 @@ get what they changed.
 
 ## Timing doctrine
 
-Duration-first by default: record at natural pace, then retime the picture to the voice (HyperFrames
-`sync-durations`, Remotion `calculateMetadata`). When a line has a slot (`slot` or `max_s`), Vocula
+Duration-first by default: record at natural pace, then retime the picture to the voice (in HyperFrames,
+set each scene's timing from `placement.json`; in Remotion, `calculateMetadata`). When a line has a slot (`slot` or `max_s`), Vocula
 rewrites or retakes until it fits and reports `over_s` when it cannot; it never speeds audio up, and
 neither should you.
