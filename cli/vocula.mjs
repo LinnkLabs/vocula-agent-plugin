@@ -10,7 +10,7 @@ import os from "node:os";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const BASE = (process.env.VOCULA_BASE_URL || "https://vocula.ai").replace(/\/+$/, "");
 const HOME = process.env.VOCULA_HOME || path.join(os.homedir(), ".vocula"); // VOCULA_HOME: the config folder itself
 const CONFIG = path.join(HOME, "config.json"), PENDING = path.join(HOME, "pending.json");
@@ -210,10 +210,11 @@ async function main() {
   if (cmd === "voice add") {
     if (!flags.from) fail("bad_request", "--from <audio or video file> is required.", { accepts: ["--from", "--own", "--name", "--consent"] });
     if (!flags.own && !flags.name) fail("bad_request", "Say whose voice it is: --own for the creator's, or --name \"…\" for someone who gave permission.", { accepts: ["--own", "--name"] });
-    if (!flags.consent) fail("bad_request", "--consent \"<a sentence recording the creator's consent>\" is required before a voice is saved.", { accepts: ["--consent"] });
+    if (!String(flags.consent ?? "").trim()) fail("bad_request", "--consent \"<a sentence recording the creator's consent>\" is required before a voice is saved.", { accepts: ["--consent"] });
     const file = path.resolve(flags.from);
     if (!fs.existsSync(file)) fail("bad_request", `${flags.from} isn't there.`);
-    const q = new URLSearchParams({ own: flags.own ? "1" : "0", name: flags.own ? path.basename(file) : `${flags.name}${path.extname(file)}`, consent: "1" });
+    // The --consent sentence goes with the voice and is kept with it as the record of the creator's consent.
+    const q = new URLSearchParams({ own: flags.own ? "1" : "0", name: flags.own ? path.basename(file) : `${flags.name}${path.extname(file)}`, consent: "1", consent_text: String(flags.consent) });
     const { json } = await call("POST", `/v1/voices/mine?${q}`, { raw: fs.createReadStream(file), timeout: 10 * 60_000 });
     return out(json);
   }
