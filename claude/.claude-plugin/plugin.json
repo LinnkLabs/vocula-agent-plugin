@@ -1,6 +1,7 @@
 {
   "name": "vocula",
-  "version": "0.1.0",
+  "version": "0.1.2",
+  "license": "MIT",
   "description": "The voice track for the video your agent is building: voiceover with word timings, narration fitted to a cut, full soundtracks.",
   "author": { "name": "Vocula", "url": "https://vocula.ai" },
   "homepage": "https://vocula.ai",
