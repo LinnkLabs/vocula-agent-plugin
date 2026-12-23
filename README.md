@@ -25,6 +25,11 @@ No API key to paste. The first generating command answers with a link to connect
 account; browsing voices and pricing a job need no account at all. The CLI the skills drive is
 `npx vocula@latest`. Plain-text description for agents: https://vocula.ai/agents.md
 
+## Try one edit
+
+[Replace a voiceover line in ChatCut](examples/chatcut-retake/README.md) without moving the next shot.
+Practice with a 17.8-second video, a replacement WAV, timed captions and the finished export.
+
 ## Skills
 
 | Skill | For |
