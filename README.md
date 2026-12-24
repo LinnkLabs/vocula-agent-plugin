@@ -34,6 +34,8 @@ Practice with a 17.8-second video, a replacement WAV, timed captions and the fin
 
 [Run the same edit in HyperFrames or Remotion](examples/fixed-cut/README.md). The project includes frame numbers, caption timing and a local practice workflow.
 
+[Download the walkthrough, English captions and practice ZIP](https://github.com/LinnkLabs/vocula-agent-plugin/releases/tag/v0.1.3). To check the timing yourself, listen at 6.6 seconds and again at the cut at 12 seconds.
+
 ## Skills
 
 | Skill | For |

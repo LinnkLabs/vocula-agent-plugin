@@ -2,6 +2,8 @@
 
 You have a finished product demo. Someone spots a mistake in the middle, and the next shot starts in 5.4 seconds. You can keep the approved takes on either side. Record just the correction, then place the new WAV on its own audio track in ChatCut.
 
+[Listen to the gap and the corrected line](https://vocula.ai/replace-voiceover-chatcut) · [Try the same edit in HyperFrames or Remotion](../fixed-cut/README.md)
+
 [Download the practice files (ZIP, 2 MB)](https://raw.githubusercontent.com/LinnkLabs/vocula-agent-plugin/main/examples/chatcut-retake/exercise.zip)
 
 The ZIP contains the original video with a silent gap, the Vocula recording, the real ChatCut export and its matching subtitles. You can try the edit without generating any audio.

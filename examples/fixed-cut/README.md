@@ -6,6 +6,8 @@ This small Vocula example uses a 17.8-second fictional inspection report. The vi
 
 [Watch and hear the ChatCut edit](https://vocula.ai/replace-voiceover-chatcut) · [Download the same practice files](../chatcut-retake/exercise.zip)
 
+[Download the walkthrough, English captions and practice ZIP](https://github.com/LinnkLabs/vocula-agent-plugin/releases/tag/v0.1.3). The walkthrough shows the manual ChatCut edit. The code below uses the same audio and picture.
+
 ## Try it with the existing take
 
 Clone this repository and open `examples/fixed-cut`. Extract `before.mp4`, `retake.wav` and `after.srt` from the sibling ZIP into a fresh `public` directory.
