@@ -1,11 +1,24 @@
 {
   "name": "vocula",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "license": "MIT",
-  "description": "The voice track for the video your agent is building: voiceover with word timings, narration fitted to a cut, full soundtracks.",
-  "author": { "name": "Vocula", "url": "https://vocula.ai" },
+  "description": "Record a voiceover or replace a single line to fit a cut. Return a WAV, captions and timing data.",
+  "author": {
+    "name": "Vocula",
+    "url": "https://vocula.ai"
+  },
   "homepage": "https://vocula.ai",
   "repository": "https://github.com/LinnkLabs/vocula-agent-plugin.git",
-  "keywords": ["vocula", "voiceover", "narration", "captions", "soundtrack", "hyperframes", "remotion", "claude-code", "codex"],
+  "keywords": [
+    "vocula",
+    "voiceover",
+    "narration",
+    "captions",
+    "soundtrack",
+    "hyperframes",
+    "remotion",
+    "claude-code",
+    "codex"
+  ],
   "skills": "./skills/"
 }

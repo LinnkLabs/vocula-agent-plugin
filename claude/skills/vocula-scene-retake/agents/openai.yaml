@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vocula Scene Retake"
+  short_description: "Fit a voiceover line and captions to an existing cut"
+  default_prompt: "Use $vocula-scene-retake to replace one narration line and check it fits the gap."

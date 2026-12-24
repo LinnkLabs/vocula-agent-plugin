@@ -1,10 +1,12 @@
 # Vocula for coding agents
 
-The voice track for the video your agent is building. One command returns per-line audio files with
-word timings, captions and placement, in the shapes HyperFrames and Remotion already consume; fitted to a
-cut when you give one; in the creator's own voice when they want it; or a whole soundtrack (voices, sound
-effects and music together) when the piece is audio. Files and timing in; placing them is the agent's.
-The creator stays in charge: every job is a piece in their Vocula account.
+The next shot starts at 12 seconds. Your corrected line has to start at 6.6. [Try the edit with the original video, WAV and captions](https://vocula.ai/replace-voiceover-chatcut). Our recording lasted 4.937 seconds and left 0.463 seconds to spare.
+
+[Replace one line](claude/skills/vocula-scene-retake/SKILL.md) in a fixed gap. Ask for a quote before recording. The skill checks the downloaded WAV and returns project-time captions and a placement file. You or your editor place the clip. Keep the rest of the timeline intact.
+
+## Connect to the hosted server
+
+Use `https://mcp.vocula.ai/mcp` in a compatible remote MCP client and sign in through the browser. [Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.LinnkLabs%2Fvocula/versions/latest) · [Assistant guide](https://vocula.ai/agents.md)
 
 ## Install
 
@@ -18,7 +20,7 @@ claude plugin install vocula@vocula
 Any agent (Codex, Cursor, …):
 
 ```
-npx skills add LinnkLabs/vocula-agent-plugin
+npx skills add LinnkLabs/vocula-agent-plugin --skill vocula-scene-retake
 ```
 
 No API key to paste. The first generating command answers with a link to connect the agent to a Vocula
