@@ -32,11 +32,14 @@ account; browsing voices and pricing a job need no account at all. The CLI the s
 [Replace a voiceover line in ChatCut](examples/chatcut-retake/README.md) without moving the next shot.
 Practice with a 17.8-second video, a replacement WAV, timed captions and the finished export.
 
+[Run the same edit in HyperFrames or Remotion](examples/fixed-cut/README.md). The project includes frame numbers, caption timing and a local practice workflow.
+
 ## Skills
 
 | Skill | For |
 | --- | --- |
 | `vocula` | what Vocula does, the four rules, which skill to load, the mixed project |
+| `vocula-scene-retake` | replace one line and check its length against the next shot |
 | `vocula-voiceover` | lines in → per-line WAVs, words, captions, placement out; HyperFrames and Remotion steps |
 | `vocula-voice-the-video` | a finished cut or raw clips in → narration fitted to the picture, on its clock, with markers |
 | `vocula-soundtrack` | voices, sound effects and music in one finished recording |

@@ -1,0 +1,58 @@
+[
+  {
+    "text": "A supplier sends you a report",
+    "startMs": 0,
+    "endMs": 1520,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "about a part with two holes.",
+    "startMs": 1520,
+    "endMs": 2840,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "One hole is too large. Which one?",
+    "startMs": 2840,
+    "endMs": 5850,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "The drawing in the Linnk copy",
+    "startMs": 6600,
+    "endMs": 8160,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "points to the hole on the right.",
+    "startMs": 8160,
+    "endMs": 9360,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "It’s marked A2.",
+    "startMs": 9360,
+    "endMs": 11380,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Our first Linnk file kept the pictures.",
+    "startMs": 12080,
+    "endMs": 14160,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Some column headings ran into each other.",
+    "startMs": 14160,
+    "endMs": 17100,
+    "timestampMs": null,
+    "confidence": null
+  }
+]
