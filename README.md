@@ -34,6 +34,8 @@ Practice with a 17.8-second video, a replacement WAV, timed captions and the fin
 
 [Run the same edit in HyperFrames or Remotion](examples/fixed-cut/README.md). The project includes frame numbers, caption timing and a local practice workflow.
 
+[Watch the ChatCut walkthrough](https://youtu.be/6LQgFZk9U4c) · [Read the Remotion tutorial](https://dev.to/linnk_builder/how-to-keep-a-66-second-voiceover-cue-from-slipping-to-132-seconds-in-remotion-oj)
+
 [Download the walkthrough, English captions and practice ZIP](https://github.com/LinnkLabs/vocula-agent-plugin/releases/tag/v0.1.3). To check the timing yourself, listen at 6.6 seconds and again at the cut at 12 seconds.
 
 ## Skills

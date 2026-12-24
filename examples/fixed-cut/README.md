@@ -18,6 +18,8 @@ unzip -n ../chatcut-retake/exercise.zip before.mp4 retake.wav after.srt -d publi
 
 ### Remotion
 
+[Follow the caption timing example on DEV](https://dev.to/linnk_builder/how-to-keep-a-66-second-voiceover-cue-from-slipping-to-132-seconds-in-remotion-oj). It explains why a cue placed at 6.6 seconds can slip past the cut when the sequence offset is applied twice.
+
 With Node 22 and npm, run the following commands in this folder. The first installs the dependencies in the lockfile. Remotion may download its browser at render time.
 
 ```sh
